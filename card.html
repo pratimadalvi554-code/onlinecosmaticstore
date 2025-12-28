@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetic Store - Cart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .product {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        button {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #e91e63;
+        }
+        .cart {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <h2>Cosmetic Store</h2>
+    
+    <div id="products">
+        <div class="product">
+            <span>Lipstick - $10</span>
+            <button onclick="addToCart('Lipstick', 10)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <span>Foundation - $15</span>
+            <button onclick="addToCart('Foundation', 15)">Add to Cart</button>
+        </div>
+        <div class="product">
+            <span>Mascara - $12</span>
+            <button onclick="addToCart('Mascara', 12)">Add to Cart</button>
+        </div>
+    </div>
+    
+    <div class="cart">
+        <h3>Shopping Cart</h3>
+        <ul id="cart-items"></ul>
+        <p>Total: $<span id="total">0</span></p>
+    </div>
+
+    <script>
+        let cart = [];
+        function addToCart(product, price) {
+            cart.push({ product, price });
+            updateCart();
+        }
+        
+        function updateCart() {
+            let cartList = document.getElementById("cart-items");
+            let totalElement = document.getElementById("total");
+            cartList.innerHTML = "";
+            let total = 0;
+            cart.forEach(item => {
+                let li = document.createElement("li");
+                li.textContent = `${item.product} - $${item.price}`;
+                cartList.appendChild(li);
+                total += item.price;
+            });
+            totalElement.textContent = total;
+        }
+    </script>
+</body>
+</html>

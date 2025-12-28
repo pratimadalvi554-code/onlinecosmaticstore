@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetic Store - Cart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f3f8;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .cart-container {
+            width: 60%;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        h2 {
+            text-align: center;
+            color: #d63384;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .cart-item img {
+            width: 80px;
+            border-radius: 5px;
+        }
+        .item-info {
+            flex: 1;
+            padding: 0 20px;
+        }
+        .remove-btn {
+            background: #d63384;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .remove-btn:hover {
+            background: #b0296d;
+        }
+        .total {
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cart-container">
+        <h2>Your Cart</h2>
+        <div id="cart-items">
+            <div class="cart-item">
+                <img src="lip1.jpg" alt="Lipstick">
+                <div class="item-info">
+                    <p>Lipstick</p>
+                    <p>$15</p>
+                </div>
+                <button class="remove-btn" onclick="removeItem(this, 15)">Remove</button>
+            </div>
+                    <div class="cart-item">
+                        <img src="line.jpg" alt="Lipstick">
+                        <div class="item-info">
+                            <p>linear</p>
+                            <p>$25</p>
+                        </div>
+                        <button class="remove-btn" onclick="removeItem(this, 15)">Remove</button>
+                    </div>
+                        <div class="cart-item">
+                <img src="foundation .jpg" alt="Foundation">
+                <div class="item-info">
+                    <p>Foundation</p>
+                    <p>$25</p>
+                </div>
+                <button class="remove-btn" onclick="removeItem(this, 25)">Remove</button>
+            </div>
+        </div>
+        <p class="total">Total: $<span id="total-price">40</span></p>
+    </div>
+
+    <script>
+        let totalPrice = 40;
+        function removeItem(button, price) {
+            button.parentElement.remove();
+            totalPrice -= price;
+            document.getElementById('total-price').textContent = totalPrice;
+        }
+    </script>
+</body>
+</html>

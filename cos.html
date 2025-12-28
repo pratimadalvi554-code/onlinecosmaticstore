@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beuty website HTML</title>
+    <!--==CSS============================================-->
+    <link rel="stylesheet" href="cos.css">
+
+</head>
+<body>
+    <div class="full page">
+        <div class="navbar">
+
+        </div>
+        <div>
+        <a href="#">Cosmetic</a>
+    </div>
+    <nav>
+        <ul id="MenuItems">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Featured</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Product</a></li>
+            <li><button class="loginbtn"
+            onclick="document.getElementById('login-form').style.display='block'"
+        style="width: auto;">Login</button></li>
+        </ul>
+    </nav>
+    <!---navigation bar is finised lets  run-->
+    </div>
+    <div id="login-form" class="login-page">
+        <div class="form-box">
+            <div class="button-box">
+                <div id="btn"></div>
+                <button
+                type="button" onclick="login()" class="toggle-btn">Log In</button>
+                <button
+                type="button"onclick="register()"class="toggle-btn">Register</button>
+            
+            </div>
+            <form id="login" class="input-group-login">
+                <input type="text"class="input-field" placeholder="enter Password"required>
+                <input type="checkbox"class="checkbox"><span>Remeber Password</span>
+                <button type="submit" class="submit-btn">Log in</button>
+            </form>
+            <form id="register" class="input-group-register">
+                <input type="text" class="input-field" placeholder="First Name"required>
+            </form>
+
+
+        </div>
+    </div>
+    </div>
+    
+</body>
+</html>
